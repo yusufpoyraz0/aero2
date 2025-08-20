@@ -1,0 +1,15 @@
+[Unit]
+Description=Aero FastAPI backend (uvicorn)
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/aero/backend
+Environment=PYTHONUNBUFFERED=1
+# You can add EnvironmentFile=/var/www/aero/.env.production to load env vars
+ExecStart=/usr/bin/env uvicorn backend.main:app --host 127.0.0.1 --port 8001 --workers 2
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

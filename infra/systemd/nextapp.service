@@ -1,0 +1,17 @@
+[Unit]
+Description=Next.js Aero frontend
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/aero/frontend
+Environment=NODE_ENV=production
+# Placeholders for env file loading; in production use a process manager that loads .env.production
+ExecStart=/usr/bin/npm start
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
